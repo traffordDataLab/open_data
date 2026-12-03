@@ -1,4 +1,5 @@
 # GP Practices in Trafford - from the complete dataset for England and Wales.
+# Last updated: 2026-12-03
 
 # Source: NHS Digital
 # Publisher URL: https://digital.nhs.uk/services/organisation-data-service/data-search-and-export/csv-downloads/gp-and-gp-practice-related-data
@@ -72,25 +73,25 @@ df <- read_csv("https://www.odsdatasearchandexport.nhs.uk/api/getReport?report=e
 # ICB22CD: E54000057
 # ICB22CDH: QOP
 
-# Retrieve postcode centroids for Trafford - https://geoportal.statistics.gov.uk/datasets/ons::ons-postcode-directory-november-2025-for-the-uk/about
-pcode_file_reference <- "ONSPD_NOV_2025_UK" # makes it easier to change this once here than throughout the code below
+# Retrieve postcode centroids for Trafford - https://geoportal.statistics.gov.uk/datasets/ons::ons-postcode-directory-november-2026/about
+pcode_file_reference <- "ONSPD_NOV_2026_UK" # makes it easier to change this once here than throughout the code below
 
 tmp <- tempfile(fileext = ".zip")
-GET(url = "https://www.arcgis.com/sharing/rest/content/items/3635ca7f69df4733af27caf86473ffa1/data",
+GET(url = "https://www.arcgis.com/sharing/rest/content/items/c30935856807445cb57da840abf54b29/data",
     write_disk(tmp))
 
 unzip(tmp, exdir = pcode_file_reference) # extract the contents of the zip
 
-# delete the downloaded zip
+# Delete the downloaded zip
 unlink(tmp)
 
 postcodes <- read_csv(paste0(pcode_file_reference, "/Data/", pcode_file_reference, ".csv")) %>%
-    filter(lad25cd == "E08000009") %>%
+    filter(lad26cd == "E08000009") %>%
     select(Postcode = pcds,
            lon = long,
            lat = lat) 
 
-# remove the postcodes folder (contents of the zip)
+# Remove the postcodes folder (contents of the zip)
 unlink(pcode_file_reference, recursive = TRUE)
 
 # Get just GPs in Trafford by matching to Trafford postcodes and filtering to select only active GP Practices
@@ -101,9 +102,10 @@ gp <- inner_join(df, postcodes, by = "Postcode") %>%
            telephone = TelephoneNumber, lon, lat) %>% 
     rename_all(tolower)
 
-# write results as CSV and GeoJSON
+# Write results as CSV and GeoJSON
 write_csv(gp, "trafford_general_practices.csv")
 
+file.remove("trafford_general_practices.geojson") # remove the existing file first to avoid error message
 st_as_sf(gp, coords = c("lon", "lat")) %>%
   st_set_crs(4326) %>%
   st_write("trafford_general_practices.geojson")

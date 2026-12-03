@@ -1,27 +1,27 @@
-practice_code,practice_name,practice_postcode,registered_patients,ward_code,ward_name,msoa_code,msoa_hcl_name,locality
-P91003,Park Medical Practice,WA15 7XR,7855,E05015257,Timperley Central,E02001280,Timperley East,South
-P91004,Altrincham Medical Practice,WA14 2DD,8597,E05015239,Altrincham,E02001283,"Altrincham West, Dunham & Warburton",South
-P91006,Urmston Group Practice,M41 8AA,13247,E05015245,Davyhulme,E02001265,Flixton & Moorside,West
-P91007,Timperley Health Centre (Westwood),WA15 6PH,6329,E05015257,Timperley Central,E02001279,Timperley North,South
-P91008,Shay Lane Medical Centre (Kelman),WA15 8NZ,6233,E05015249,Hale Barns & Timperley South,E02001286,Hale Barns,South
-P91009,Davyhulme Medical Centre,M41 7WJ,10804,E05015245,Davyhulme,E02001263,Davyhulme,West
-P91011,Shay Lane Medical Centre (Patel),WA15 8NZ,5386,E05015249,Hale Barns & Timperley South,E02001286,Hale Barns,South
-P91012,Primrose Surgery,M41 7AB,7573,E05015259,Urmston,E02001260,Trafford Park West & Kingsway Park,West
-P91013,Boundary House Medical Centre,M33 2RH,11271,E05015255,Sale Moor,E02001276,Sale Moor,Central
-P91014,Washway Road Medical Centre,M33 7SS,16215,E05015254,Sale Central,E02001273,Sale Central,Central
-P91016,West Timperley Medical Centre,WA14 5PF,9377,E05015242,Broadheath,E02001282,Altrincham East,South
-P91017,Bodmin Road Health Centre,M33 5JH,8842,E05015244,Bucklow-St Martins,E02001271,Ashton upon Mersey North,West
-P91018,Delamere Medical Practice,M32 0DF,14696,E05015256,Stretford & Humphrey Park,E02001269,Stretford East,North
-P91019,Partington Central Surgery,M31 4FL,3835,E05015244,Bucklow-St Martins,E02001275,Partington,West
-P91020,Limelight Health And Wellbeing Hub,M16 9NW,9229,E05015253,Old Trafford,E02001259,Old Trafford,North
-P91021,Firsway Health Centre,M33 4BR,15247,E05015252,Manor,E02001271,Ashton upon Mersey North,Central
-P91026,Partington Family Practice,M31 4FL,6683,E05015244,Bucklow-St Martins,E02001275,Partington,West
-P91029,Flixton Road Medical Centre,M41 5BG,11851,E05015259,Urmston,E02001268,Urmston West,West
-P91035,Conway Road Medical Practice,M33 2TB,13755,E05015243,Brooklands,E02001272,Sale East,Central
-P91603,Barrington Medical Centre,WA14 1PF,7694,E05015239,Altrincham,E02001283,"Altrincham West, Dunham & Warburton",South
-P91604,St Johns Medical Centre,WA14 1PF,16407,E05015239,Altrincham,E02001283,"Altrincham West, Dunham & Warburton",South
-P91617,Family Surgery,WA14 1LL,2307,E05015239,Altrincham,E02001282,Altrincham East,South
-P91623,Village Surgery,WA15 6PH,7810,E05015257,Timperley Central,E02001279,Timperley North,South
-P91627,Lostock Medical Centre,M32 9PA,8739,E05015251,Lostock & Barton,E02001264,Trafford Park East & Sevenways,North
-P91629,North Trafford Group Practice,M32 0PA,15211,E05015247,Gorse Hill & Cornbrook,E02001261,Gorse Hill,North
-P91631,Riddings Family Health Centre,WA15 6BP,3718,E05015258,Timperley North,E02001279,Timperley North,South
+practice_code,practice_name,practice_postcode,registered_patients,ward_code,ward_name,msoa_code,msoa_hcl_name,locality,neighbourhood
+P91003,Park Medical Practice,WA15 7XR,7684,E05015257,Timperley Central,E02001280,Timperley East,South,South
+P91004,Altrincham Medical Practice,WA14 2DD,8326,E05015239,Altrincham,E02001283,"Altrincham West, Dunham & Warburton",South,South
+P91006,Urmston Group Practice,M41 8AA,13001,E05015245,Davyhulme,E02001265,Flixton & Moorside,West,West
+P91007,Timperley Health Centre (Westwood),WA15 6PH,6254,E05015257,Timperley Central,E02001279,Timperley North,South,South
+P91008,Shay Lane Medical Centre (Kelman),WA15 8NZ,6079,E05015249,Hale Barns & Timperley South,E02001286,Hale Barns,South,South
+P91009,Davyhulme Medical Centre,M41 7WJ,10629,E05015245,Davyhulme,E02001263,Davyhulme,West,West
+P91011,Shay Lane Medical Centre (Patel),WA15 8NZ,5304,E05015249,Hale Barns & Timperley South,E02001286,Hale Barns,South,South
+P91012,Primrose Surgery,M41 7AB,7644,E05015259,Urmston,E02001260,Trafford Park West & Kingsway Park,West,West
+P91013,Boundary House Medical Centre,M33 2RH,11058,E05015255,Sale Moor,E02001276,Sale Moor,Central,Central
+P91014,Washway Road Medical Centre,M33 7SS,15757,E05015254,Sale Central,E02001273,Sale Central,Central,Central
+P91016,West Timperley Medical Centre,WA14 5PF,9263,E05015242,Broadheath,E02001282,Altrincham East,South,South
+P91017,Bodmin Road Health Centre,M33 5JH,8689,E05015244,Bucklow-St Martins,E02001271,Ashton upon Mersey North,West,West
+P91018,Delamere Medical Practice,M32 0DF,14418,E05015256,Stretford & Humphrey Park,E02001269,Stretford East,North,North
+P91019,Partington Central Surgery,M31 4FL,3936,E05015244,Bucklow-St Martins,E02001275,Partington,West,West
+P91020,Limelight Health And Wellbeing Hub,M16 9NW,8554,E05015253,Old Trafford,E02001259,Old Trafford,North,North
+P91021,Firsway Health Centre,M33 4BR,15169,E05015252,Manor,E02001271,Ashton upon Mersey North,Central,Central
+P91026,Partington Family Practice,M31 4FL,6690,E05015244,Bucklow-St Martins,E02001275,Partington,West,West
+P91029,Flixton Road Medical Centre,M41 5BG,11573,E05015259,Urmston,E02001268,Urmston West,West,West
+P91035,Conway Road Medical Practice,M33 2TB,13661,E05015243,Brooklands,E02001272,Sale East,Central,Central
+P91603,Barrington Medical Centre,WA14 1PF,7676,E05015239,Altrincham,E02001283,"Altrincham West, Dunham & Warburton",South,South
+P91604,St Johns Medical Centre,WA14 1PF,16114,E05015239,Altrincham,E02001283,"Altrincham West, Dunham & Warburton",South,South
+P91617,Family Surgery,WA14 1LL,2241,E05015239,Altrincham,E02001282,Altrincham East,South,South
+P91623,Village Surgery,WA15 6PH,7835,E05015257,Timperley Central,E02001279,Timperley North,South,South
+P91627,Lostock Medical Centre,M32 9PA,8582,E05015251,Lostock & Barton,E02001264,Trafford Park East & Sevenways,North,North
+P91629,North Trafford Group Practice,M32 0PA,15072,E05015247,Gorse Hill & Cornbrook,E02001261,Gorse Hill,North,North
+P91631,Riddings Family Health Centre,WA15 6BP,3772,E05015258,Timperley North,E02001279,Timperley North,South,South

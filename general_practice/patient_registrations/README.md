@@ -21,7 +21,7 @@
 </tr>
 <tr>
 	<td>Geography</td>
-	<td>Ward, MSOA, Trafford Locality</td>
+	<td>Ward, MSOA, Trafford Neighbourhood</td>
 </tr>
 <tr>
 	<td>Geographic coverage</td>
@@ -29,7 +29,7 @@
 </tr>
 <tr>
 	<td>Temporal coverage</td>
-	<td>2026-01-01</td>
+	<td>2026-11-01</td>
 </tr>
 <tr>
 	<td>Update frequency</td>
@@ -53,12 +53,12 @@
 </tr>
 <tr>
 	<td>Last updated</td>
-	<td>2026-01-22</td>
+	<td>2026-12-03</td>
 </tr>
 <tr>
 	<td>Notes</td>
 	<td>
-        <p>There is ongoing work by NHS Digital to address patient list inflation.</p>
+        <p>The total number of registered patients in England has declined by 135,192 in November 2026 compared to the previous month as a result of ongoing work to address patient list inflation.</p>
     </td>
 </tr>
 </table>

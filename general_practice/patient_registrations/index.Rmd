@@ -40,16 +40,18 @@ df <- read_csv("trafford_gp_patient_registrations.csv") %>%
   <tr>
     <td>NHS Digital</td>
     <td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice" target="_blank">NHS Digital</a></td>
-    <td><time datetime="2026-01-01">2026-01-01</time></td>
-    <td>Electoral ward, MSOA, Trafford Locality</td>
+    <td><time datetime="2026-11-01">2026-11-01</time></td>
+    <td>Electoral ward, MSOA, Trafford neighbourhood</td>
     <td><a href="http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank">OGL v3.0</a></td>
     <td>Contains public sector information licensed under the Open Government Licence v3.0</td>
-    <td><time datetime="2026-01-22">2026-01-22</time></td>
+    <td><time datetime="2026-12-03">2026-12-03</time></td>
   </tr>
 </table>
 
 <h2>Preview</h2>
 Sort, filter and export a selection of the data using the table.
+
+<br /><strong>PLEASE NOTE: The file contains a change to the schema due to localities now being referred to as neighbourhoods. A new variable &quot;neighbourhood&quot; has been added and the existing variable &quot;locality&quot; is now deprecated and will be removed in future updates. Both variables contain the same information.</strong>
 
 ```{r preview}
 datatable(df, 

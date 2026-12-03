@@ -29,7 +29,7 @@
 </tr>
 <tr>
 	<td>Temporal coverage</td>
-	<td>Latest data correct at 2026-01-23</td>
+	<td>Latest data correct at 2026-12-03</td>
 </tr>
 <tr>
 	<td>Update frequency</td>
@@ -53,11 +53,11 @@
 </tr>
 <tr>
 	<td>Last updated</td>
-	<td>2026-01-23</td>
+	<td>2026-12-03</td>
 </tr>
 <tr>
 	<td>Notes</td>
-	<td>The postcodes for GP Practices are matched with centroids derived from the November 2025 release of the <a href="https://geoportal.statistics.gov.uk/datasets/ons::ons-postcode-directory-november-2025-for-the-uk/about">ONS Postcode Directory</a></td>
+	<td>The postcodes for GP Practices are matched with centroids derived from the November 2026 release of the <a href="https://geoportal.statistics.gov.uk/datasets/ons::ons-postcode-directory-november-2026/about">ONS Postcode Directory</a></td>
 </tr>
 <tr>
 	<td>Lab visualisation</td>
