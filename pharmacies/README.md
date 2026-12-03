@@ -29,7 +29,7 @@
 </tr>
 <tr>
 	<td>Temporal coverage</td>
-	<td>2024-25 Q4 (2025-03-31)</td>
+	<td>2026-27 Q2 (2026-09-30)</td>
 </tr>
 <tr>
 	<td>Update frequency</td>
@@ -49,7 +49,7 @@
 </tr>
 <tr>
 	<td>Last updated</td>
-	<td>2025-06-11</td>
+	<td>2026-12-03</td>
 </tr>
 <tr>
 	<td>Notes</td>

@@ -1,8 +1,9 @@
 ## Pharmacies in Trafford and Greater Manchester ##
+# Last updated: 2026-12-03
 
 # Source: NHS Business Services Authority (NHSBSA) Master Data Replacement (MDR)
 # Publisher URL: https://opendata.nhsbsa.net/dataset/consolidated-pharmaceutical-list
-#   - Consolidated Pharmaceutical List - 2024-25 Quarter 4
+#   - Consolidated Pharmaceutical List - 2026-27 Quarter 2
 
 # Licence: Open Government Licence
 
@@ -11,7 +12,7 @@ library(tidyverse) ; library(sf)
 
 
 # Load raw data and clean ---------------------------
-df_raw <- read_csv("https://opendata.nhsbsa.net/dataset/240d142d-df82-4e97-b051-12371519e4e1/resource/545609ba-8f93-4adf-8f5a-7a34a1a31881/download/consol_pharmacy_list_202425q4.csv")
+df_raw <- read_csv("https://opendata.nhsbsa.net/dataset/240d142d-df82-4e97-b051-12371519e4e1/resource/33da902b-b951-4a86-a0ee-5eb8e2139e49/download/consol_pharmacy_list_202627q2.csv")
 
 df <- df_raw %>%
     filter(HEALTH_AND_WELLBEING_BOARD %in% c("BOLTON","BURY","MANCHESTER","OLDHAM","ROCHDALE","SALFORD","STOCKPORT","TAMESIDE","TRAFFORD","WIGAN")) %>%
@@ -30,7 +31,7 @@ df <- df_raw %>%
            opening_hours_friday = PHARMACY_OPENING_HOURS_FRIDAY,
            opening_hours_saturday = PHARMACY_OPENING_HOURS_SATURDAY,
            opening_hours_sunday = PHARMACY_OPENING_HOURS_SUNDAY,
-           organisation_data_service_code = `PHARMACY_ODS_CODE_(F-CODE)`,
+           organisation_data_service_code = `PHARMACY_ODS_CODE_F_CODE`,
            health_and_wellbeing_board = HEALTH_AND_WELLBEING_BOARD)
 
 
@@ -50,12 +51,14 @@ sf <- df_with_coords %>%
 # Create Trafford-specific version containing localities
 sf_trafford <- sf %>%
     filter(health_and_wellbeing_board == "Trafford") %>% # NOTE: There are a few pharmacies where the value of health_and_wellbeing_board differs from la_name, therefore I'm using the former as the filter.
-    mutate(locality = case_when(
-        ward_name %in% c("Ashton upon Mersey", "Brooklands", "Manor", "Sale Central", "Sale Moor") ~ "Central",
-        ward_name %in% c("Gorse Hill & Cornbrook", "Longford", "Lostock & Barton", "Old Trafford", "Stretford & Humphrey Park") ~ "North",
-        ward_name %in% c("Altrincham", "Bowdon", "Broadheath", "Hale", "Hale Barns & Timperley South", "Timperley Central", "Timperley North") ~ "South",
-        ward_name %in% c("Bucklow-St Martins", "Davyhulme", "Flixton", "Urmston") ~ "West")) %>%
-    relocate(locality, .after = ward_name)
+    mutate(neighbourhood = case_when(
+                            ward_name %in% c("Ashton upon Mersey", "Brooklands", "Manor", "Sale Central", "Sale Moor") ~ "Central",
+                            ward_name %in% c("Gorse Hill & Cornbrook", "Longford", "Lostock & Barton", "Old Trafford", "Stretford & Humphrey Park") ~ "North",
+                            ward_name %in% c("Altrincham", "Bowdon", "Broadheath", "Hale", "Hale Barns & Timperley South", "Timperley Central", "Timperley North") ~ "South",
+                            ward_name %in% c("Bucklow-St Martins", "Davyhulme", "Flixton", "Urmston") ~ "West"),
+           locality = neighbourhood) %>% # THIS IS TEMPORARY TO MAINTAIN EXISTING SCHEMA FOR A LIMITED TIME. "Localities" in Trafford are now referred to as "Neighbourhoods"
+    relocate(neighbourhood, .after = ward_name) %>%
+    relocate(locality, .after = ward_name) # THIS IS TEMPORARY TO MAINTAIN EXISTING SCHEMA FOR A LIMITED TIME - SEE COMMENT ABOVE.
 
 
 # Write data   ---------------------------

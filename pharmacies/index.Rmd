@@ -40,16 +40,18 @@ df <- read_csv("trafford_pharmacies.csv") %>%
   <tr>
     <td>NHS England</td>
     <td><a href="https://opendata.nhsbsa.net/dataset/consolidated-pharmaceutical-list" target="_blank">NHS Business Services Authority (NHSBSA) Master Data Replacement (MDR)</a></td>
-    <td><time datetime="2025-03-31">2025-03-31</time></td>
+    <td><time datetime="2026-09-30">2026-09-30</time></td>
     <td>Electoral ward, Local Authority</td>
     <td><a href="http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank">OGL v3.0</a></td>
     <td>Contains public sector information licensed under the Open Government Licence v3.0</td>
-    <td><time datetime="2025-06-11">2025-06-11</time></td>
+    <td><time datetime="2026-12-03">2026-12-03</time></td>
   </tr>
 </table>
 
 <h2>Preview</h2>
 Sort, filter and export a selection of the data using the table.
+
+<br /><strong>PLEASE NOTE: The Trafford files contain a change to the schema due to localities now being referred to as neighbourhoods. A new variable &quot;neighbourhood&quot; has been added and the existing variable &quot;locality&quot; is now deprecated and will be removed in future updates. Both variables contain the same information.</strong>
 
 ```{r preview}
 datatable(df, 
