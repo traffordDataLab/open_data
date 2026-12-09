@@ -52,7 +52,8 @@ df <- read_csv("sports_facilities.csv") %>%
 Sort, filter and export a selection of the data using the table.
 
 ```{r preview}
-datatable(df, 
+datatable(df,
+          elementId = "data_preview_table",
           class = 'cell-border stripe',
           rownames = FALSE, 
           extensions = c('Scroller', 'Buttons', 'KeyTable'),
@@ -115,19 +116,30 @@ datatable(df,
 
 <script>
   // Fixes to dynamic elements created by DataTables to improve accessibility
-  var removeElFn = setInterval(removeElement, 1000);
+  var counter = 0;
+  var intervalFixDT = setInterval(fixDataTable, 1000);
   
-  function removeElement() {
+  function fixDataTable() {
+    counter++;
+    if (counter > 2) clearInterval(intervalFixDT);  // cancel any further calls to this function as something has gone wrong within the try-catch
+    
     try {
-      var el = document.getElementsByClassName("dataTables_scrollBody")[0].childNodes[0];
-      el.removeChild(el.childNodes[0]); // Remove unwanted hidden text element from table - causing accessibility alert as it has no label
+      var elDT = document.getElementById('data_preview_table'); // get a reference to the data table object in the DOM
       
-      el.parentNode.setAttribute('tabindex', '0');  // add attribute allowing keyboard users to access scrollable area
+      // We now want to remove the <input> element within the <div> of the first <td> of the data table as it's causing a "missing form label" accessibility error: 
+      // <div style="position: absolute; height: 1px; width: 0px; overflow: hidden;"><input type="text" tabindex="0" style=""></div>
+      var elToRemove = elDT.getElementsByTagName('tbody')[0].getElementsByTagName('div')[0];
+      elToRemove.removeChild(elToRemove.firstChild);  // remove unwanted element from the DOM
       
-      clearInterval(removeElFn);  // cancel any further calls to this function as we have completed all actions
+      // Redraw the columns so that the headers align with the table body
+      var table = new DataTable('.dataTable');
+      table.columns.adjust().draw();
+      
+      clearInterval(intervalFixDT);  // cancel any further calls to this function as we have completed all actions
     }
     catch(e) {
-      // form element 'el' doesn't exist yet so setInterval will call the function again until it does
+      // It's likely that element 'elDT' doesn't exist yet so setInterval will call the function again until it does
+      console.log(e.message);
     }
   }
 </script>
