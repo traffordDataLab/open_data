@@ -40,7 +40,7 @@ write_csv(df, "indices_of_deprivation_2025_lsoa.csv")
 df_trafford <- df %>%
     filter(la_name == "Trafford")
 
-write_csv(df, "indices_of_deprivation_2025_lsoa_trafford.csv")
+write_csv(df_trafford, "indices_of_deprivation_2025_lsoa_trafford.csv")
 
 
 # Prepare the Trafford LSOA data for joining to the spatial data file
